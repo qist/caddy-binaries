@@ -358,10 +358,10 @@ caddy run --config /etc/caddy/caddy.json
 | `referer_check` | `"off"` | Referer 检测开关 |
 | `file_upload_check` | `"on"` | 文件上传扩展名检测开关 |
 | `bodyless` | `"on"` | bodyless 方法跳过开关。`"on"`=GET/HEAD/OPTIONS 跳过 body/post/file_upload 检测；`"off"`=所有方法都扫描 body |
-| `multipart_streaming_check` | `"off"` | multipart body 流式内容扫描开关。默认 `off`，关闭时仍保留文件名扩展名检查 |
+| `multipart_streaming_check` | `"on"` | multipart body 流式内容扫描开关。默认 `on`，关闭时仍保留文件名扩展名检查（跳过内容扫描） |
 | `upload_filename_scan_limit` | `0` | multipart 文件名扫描上限（字节）。`0`=扫描整个文件；正整数=只扫描前 N 字节 |
-| `post_body_scan_limit` | `2097152` | 非 multipart body 扫描上限（字节）。超过此值直接拦截 |
-| `score_block_threshold` | `0` | 组合规则 SCORE 累计拦截阈值：`0`=只记分；`1`=任意 SCORE 命中即拦；`>1`=累计达到才拦。支持 `domain.json` 覆盖 |
+| `post_body_scan_limit` | `8388608` | body 扫描上限（字节，8MB）。超过此值整个请求直接拦截；更大文件按域在 `domain.json` 调整 |
+| `score_block_threshold` | `30` | 组合规则 SCORE 累计拦截阈值：默认分 10，同一请求累计达到 30（约 3 个独立弱信号）才拦；`1`=任意命中即拦；`0`=只记分。支持 `domain.json` 覆盖 |
 | `waf_output` | `"html"` | 拦截响应模式：`"html"` 返回拦截页面，`"redirect"` 302 跳转 |
 | `waf_redirect_url` | - | `waf_output` 为 redirect 时的跳转 URL |
 
